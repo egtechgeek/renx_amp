@@ -12,6 +12,8 @@ Linux Patcher Download is not OneShot, so each update can replace `tapatcher` wh
 
 Linux start uses `xvfb-run`, matching the Renegade X template and the official Firestorm Linux server command. The default map is `CQ-Phoenix`. The map list uses Firestorm CQ maps from the public client package.
 
+AMP follows `UDKGame/Logs/Launch.log`. The server starts with `-log -forcelogflush`, and the console uses the same log-tail method as Renegade X. Child-process monitoring matches the Wine `UDK.exe` path so stop tracks the game process. On Linux, `X connection to :N broken` is the virtual display closing.
+
 ## Renegade X dedicated server notes
 
 These lines show up on a normal start of the shipped dedicated server. They come from the 2015 UDK game and the map assets. The server still loads the map, ticks, and accepts players.
