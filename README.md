@@ -2,6 +2,16 @@
 
 ## NOTE: Firestorm template is not yet functional.
 
+## Firestorm Linux notes
+
+Linux AMP hosting uses Wine and the `firestorm` client package, the same product tag as the official Firestorm server guide.
+
+The Linux Winescript Download stage currently fetches `https://raw.githubusercontent.com/egtechgeek/renx_amp/refs/heads/main/firestormwinescript.sh`. After Firestorm is merged into AMPTemplates, roll that URL back to `https://raw.githubusercontent.com/egtechgeek/AMPTemplates/refs/heads/main/firestormwinescript.sh`.
+
+Linux Patcher Download is not OneShot, so each update can replace `tapatcher` when Totem Arts publishes a newer binary. `OverwriteExistingFiles` stays true.
+
+Linux start uses `xvfb-run`, matching the Renegade X template and the official Firestorm Linux server command. The default map is `CQ-Phoenix`. The map list uses Firestorm CQ maps from the public client package.
+
 ## Renegade X dedicated server notes
 
 These lines show up on a normal start of the shipped dedicated server. They come from the 2015 UDK game and the map assets. The server still loads the map, ticks, and accepts players.
