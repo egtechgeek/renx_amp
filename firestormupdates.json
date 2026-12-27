@@ -18,8 +18,7 @@
 		"UnzipUpdateSource": false,
         "OverwriteExistingFiles": true,
         "UpdateSourceConditionValue": "true",
-        "DeleteAfterExtract": false,
-        "OneShot": true 
+        "DeleteAfterExtract": false
     },
     {
         "UpdateStageName":"Xdelta Download",
@@ -60,7 +59,7 @@
         "UpdateStageName":"Winescript Download",
         "UpdateSourcePlatform":"Linux",
         "UpdateSource":"FetchURL",
-        "UpdateSourceData":"https://raw.githubusercontent.com/egtechgeek/AMPTemplates/refs/heads/main/firestormwinescript.sh",
+        "UpdateSourceData":"https://raw.githubusercontent.com/egtechgeek/renx_amp/refs/heads/main/firestormwinescript.sh",
         "UpdateSourceArgs":"winescript.sh",
         "UpdateSourceTarget":"{{$FullInstanceDir}}",
         "OverwriteExistingFiles":true
