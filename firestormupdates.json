@@ -46,6 +46,7 @@
         "UpdateSource":"Executable",
         "UpdateSourceData":"/bin/bash",
         "UpdateSourceArgs":"-c \"cd Firestorm && chmod +x tapatcher && ./tapatcher update firestorm ./server --progress-interval=5 --progress-mode=plain\"",
+        "ProcessToolOutput":true,
         "SkipOnFailure":false
     },
     {
@@ -53,7 +54,7 @@
         "UpdateSourcePlatform":"Linux",
         "UpdateSource":"Executable",
         "UpdateSourceData":"/bin/bash",
-        "UpdateSourceArgs":"-c \"WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" WINEARCH=win64 WINEDEBUG=-all /usr/bin/wineboot --init --update\""
+        "UpdateSourceArgs":"-c \"mkdir -p /tmp/xdg-runtime && chmod 700 /tmp/xdg-runtime; export XDG_RUNTIME_DIR=/tmp/xdg-runtime WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" WINEARCH=win64 WINEDEBUG=-all WINEDLLOVERRIDES=\\\"mscoree,mshtml=\\\"; if [ -f \\\"$WINEPREFIX/system.reg\\\" ]; then echo \\\"Wine prefix already exists, skipping wineboot\\\"; wineserver -k >/dev/null 2>&1 || true; exit 0; fi; timeout --signal=KILL 180 /usr/bin/xvfb-run -a /usr/bin/wineboot --init --update || { WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" /usr/bin/wineserver -w; [[ -s \\\"{{$FullRootDir}}.wine/system.reg\\\" && -s \\\"{{$FullRootDir}}.wine/user.reg\\\" ]] && echo \\\"wineboot was killed after creating the prefix, keeping it\\\"; } || { echo \\\"wineboot was interrupted, retrying\\\"; wineserver -k >/dev/null 2>&1; rm -f \\\"$WINEPREFIX/.update-timestamp\\\"; timeout --signal=KILL 180 /usr/bin/xvfb-run -a /usr/bin/wineboot --init --update; }; status=$?; if [ \\\"$status\\\" -eq 124 ] || [ \\\"$status\\\" -eq 137 ]; then echo \\\"wineboot timed out, continuing\\\"; wineserver -k >/dev/null 2>&1 || true; exit 0; fi; exit \\\"$status\\\"\""
     },
     {
         "UpdateStageName":"Winescript Download",
@@ -75,6 +76,11 @@
         "UpdateStageName":"Start Server",
         "UpdateSourcePlatform":"All",
         "UpdateSource":"StartApplication"
+    },
+    {
+        "UpdateStageName":"Wait For Config Generation",
+        "UpdateSourcePlatform":"All",
+        "UpdateSource":"WaitForStartupComplete"
     },
     {
         "UpdateStageName":"Pause Update Stages",
