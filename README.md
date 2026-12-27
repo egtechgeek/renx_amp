@@ -10,7 +10,7 @@ The Linux Winescript Download stage currently fetches `https://raw.githubusercon
 
 Linux Patcher Download is not OneShot, so each update can replace `tapatcher` when Totem Arts publishes a newer binary. `OverwriteExistingFiles` stays true.
 
-Linux start uses `xvfb-run`, matching the Renegade X template and the official Firestorm Linux server command. The default map is `CQ-Phoenix`. The map list uses Firestorm CQ maps from the public client package. The Firestorm winescript installs `d3dx9_43` with `d3dcompiler_43` and `d3dx9`, matching the Renegade X Wine package set for shader compilation.
+Linux uses the `cubecoders/ampbase:wine-stable` image and starts with `xvfb-run`, matching Renegade X and the official Firestorm Linux server command. The default map is `CQ-Phoenix`. The map list uses Firestorm CQ maps from the public client package. The Firestorm winescript installs `xact_x64`, `d3dx9_43`, `d3dcompiler_43`, and `d3dx9`, the same graphics packages as Renegade X.
 
 AMP follows `UDKGame/Logs/Launch.log`. The server starts with `-log -forcelogflush`, and the console uses the same log-tail method as Renegade X. Child-process monitoring matches the Wine `UDK.exe` path so stop tracks the game process. On Linux, `X connection to :N broken` is the virtual display closing.
 
